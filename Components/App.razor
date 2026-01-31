@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="BlazorSesionCookies.styles.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+
+<body>
+    <Routes @rendermode="InteractiveServer" />
+
+    <script>
+                window.apiLogin = async function (usuario) {
+            const response = await fetch("/api/Sesion/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(usuario),
+                credentials: "include"
+            });
+
+
+            if (!response.ok) {
+                throw new Error("Error en login");
+            }
+
+
+            // No intentes parsear JSON si no hay body
+            return true;
+        };
+
+
+        window.apiLogout = async function () {
+            const response = await fetch("/api/Sesion/logout", {
+                method: "POST",
+                credentials: "include" // 🔑 envía la cookie al servidor
+            });
+
+
+            if (!response.ok) {
+                throw new Error("Error en logout");
+            }
+            return true;
+        };
+
+
+    </script>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+
+</html>
